@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Safe boundary patch to prevent window.fetch assignments from triggering "only a getter" error in sandboxed sandboxes/iframes
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var customFetch = null;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return customFetch || originalFetch;
+            },
+            set: function(value) {
+              customFetch = value;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn("Failed to apply safe window.fetch patch:", e);
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Myopia 2.0</title>
+    <meta name="description" content="A tool for moral imagination to counter our shortsightedness" />
+    <meta property="og:title" content="Myopia 2.0" />
+    <meta property="og:description" content="A tool for moral imagination to counter our shortsightedness" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

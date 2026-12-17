@@ -1,0 +1,8 @@
+{
+  "name": "Myopia 2.0",
+  "description": "A tool for moral imagination to counter our shortsightedness",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
